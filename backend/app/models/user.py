@@ -2,10 +2,9 @@ from datetime import datetime
 from typing import Optional
 
 from sqlalchemy import String, DateTime, func
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column,relationship
 
 from db.base import Base
-
 
 class User(Base):
     __tablename__ = "users"
@@ -41,3 +40,5 @@ class User(Base):
         server_default=func.now(),
         nullable=False
     )
+
+    workspaces = relationship("Workspace", back_populates="owner")

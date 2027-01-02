@@ -11,3 +11,7 @@ pydantic>=2.6.4,<3.0.0
 authlib
 httpx
 itsdangerous
+pandas
+numpy
+python-multipart
+pyarrow

@@ -7,11 +7,15 @@ from core.config import CORS_ORIGINS,SECRET_KEY, COOKIE_SECURE, COOKIE_SAMESITE
 from db.database import engine
 
 from routes.auth import router as auth_router
+from routes.workspaces import router as workspaces_router
+from routes.datasets import router as datasets_router
+from routes.notebook import router as notebook_router
 
 from starlette.middleware.sessions import SessionMiddleware
 
 from db.base import Base
-from models.user import User
+from models import user, workspace, dataset, notebook  # noqa: F401
+
 
 Base.metadata.create_all(bind=engine)
 
@@ -34,3 +38,6 @@ app.add_middleware(
 )
 
 app.include_router(auth_router)
+app.include_router(workspaces_router)
+app.include_router(datasets_router)
+app.include_router(notebook_router)
